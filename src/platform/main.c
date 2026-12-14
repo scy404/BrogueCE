@@ -42,7 +42,7 @@ static void printCommandlineHelp(void) {
     "--variant variant_name     run a variant game (options: rapid_brogue, bullet_brogue)\n"
     "--stealth      -S          display stealth range\n"
     "--no-effects   -E          disable color effects\n"
-    "--wizard       -W          run in wizard mode, invincible with powerful items\n"
+    "--wizard       -W          run in wizard mode for this launch (invincible with powerful items)\n"
     "--hide-seed                disable seed display in game\n"
     "[--csv] --print-seed-catalog [START NUM LEVELS]\n"
     "                           (optional csv format)\n"
@@ -311,7 +311,7 @@ int main(int argc, char *argv[])
         }
 
         if (strcmp(argv[i], "--wizard") == 0 || strcmp(argv[i], "-W") == 0) {
-            rogue.mode = GAME_MODE_WIZARD;
+            setWizardModeFromCommandLine();
             continue;
         }
 

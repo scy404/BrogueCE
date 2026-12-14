@@ -48,9 +48,7 @@ static void drawMenuFlames(signed short flames[COLS][(ROWS + MENU_FLAME_ROW_PADD
 
     versionStringLength = strLenWithoutEscapes(gameConst->versionString);
 
-    if (WIZARD_MODE) {
-        strcpy(gameModeString, "Wizard Mode");
-    } else if (rogue.mode == GAME_MODE_EASY) {
+    if (rogue.mode == GAME_MODE_EASY) {
         strcpy(gameModeString, "Easy Mode");
     }
     gameModeStringLength = strLenWithoutEscapes(gameModeString);
@@ -425,8 +423,7 @@ static void chooseGameVariant(void) {
     }
 }
 
-/// @brief Displays a dialog window for the user to chose a game mode. The game mode is displayed in the bottom left
-/// on the title screen (except normal mode).
+/// @brief Displays a dialog window for the user to choose a game mode.
 static void chooseGameMode(void) {
     short gameMode;
     char textBuf[TEXT_MAX_LENGTH] = "", tmpBuf[TEXT_MAX_LENGTH] = "", goldColorEscape[5] = "", whiteColorEscape[5] = "";
@@ -456,11 +453,11 @@ static void chooseGameMode(void) {
     gameMode = printTextBox(textBuf, 10, 5, 66, &white, &black, buttons, 3);
     restoreDisplayBuffer(&rbuf);
     if (gameMode == 0) {
-        rogue.mode = GAME_MODE_WIZARD;
+        setGameModePreference(GAME_MODE_WIZARD);
     } else if (gameMode == 1) {
-        rogue.mode = GAME_MODE_EASY;
+        setGameModePreference(GAME_MODE_EASY);
     } else if (gameMode == 2) {
-        rogue.mode = GAME_MODE_NORMAL;
+        setGameModePreference(GAME_MODE_NORMAL);
     }
 
     rogue.nextGame = NG_NOTHING;
@@ -566,6 +563,10 @@ static void titleMenu(void) {
                 clearDisplayBuffer(&dbuf);
                 redrawMainMenuButtons(&mainMenu, &dbuf);
                 overlayDisplayBuffer(&dbuf);
+                if (WIZARD_MODE) {
+                    const brogueButton *newGame = &mainButtons[0];
+                    printString("    WIZARD MODE    ", newGame->x, newGame->y - 1, &yellow, &black, NULL);
+                }
 
                 //Show flyout if selected
                 if (isFlyoutActive()) {

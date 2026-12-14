@@ -38,6 +38,10 @@ typedef struct {
 static const char* JSON_FILENAME = "brogue_config.json";
 static const char* JSON_FILENAME_BACKUP = "brogue_config";
 
+// A command-line override must survive a settings reload without becoming the saved preference.
+static boolean wizardModeFromCommandLine;
+static enum gameMode preferredGameMode;
+
 // maps json strings to the gameVariant Enum
 static const char* variantMappings[] = {"brogue", "rapid", "bullet", NULL};
 
@@ -75,8 +79,8 @@ static configParams defaultConfig(void) {
     return config;
 }
 
-void getLiveConfig(configParams* config) {
-    config->gameMode = rogue.mode;
+static void getLiveConfig(configParams* config) {
+    config->gameMode = wizardModeFromCommandLine ? preferredGameMode : rogue.mode;
     config->stealthRangeEnabled = rogue.displayStealthRangeMode;
     config->colorEffectsEnabled = rogue.trueColorMode;
     config->playbackDelayPerTurn = rogue.playbackDelayPerTurn;
@@ -84,13 +88,24 @@ void getLiveConfig(configParams* config) {
     config->graphicsMode = graphicsMode;
 }
 
-void setLiveConfig(const configParams* config) {
-    rogue.mode = config->gameMode;
+static void setLiveConfig(const configParams* config) {
+    preferredGameMode = config->gameMode;
+    rogue.mode = wizardModeFromCommandLine ? GAME_MODE_WIZARD : preferredGameMode;
     rogue.displayStealthRangeMode = config->stealthRangeEnabled;
     rogue.trueColorMode = config->colorEffectsEnabled;
     rogue.playbackDelayPerTurn = config->playbackDelayPerTurn;
     gameVariant = config->gameVariant;
     graphicsMode = config->graphicsMode;
+}
+
+void setWizardModeFromCommandLine(void) {
+    wizardModeFromCommandLine = true;
+    rogue.mode = GAME_MODE_WIZARD;
+}
+
+void setGameModePreference(enum gameMode mode) {
+    preferredGameMode = mode;
+    rogue.mode = mode;
 }
 
 // ---------------------------------

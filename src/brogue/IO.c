@@ -3763,6 +3763,10 @@ void refreshSideBar(short focusX, short focusY, boolean focusedEntityMustGoFirst
         printString("                    ", 0, printY++, &white, &black, 0);
     }
 
+    if (WIZARD_MODE) {
+        printString("    WIZARD MODE     ", 0, printY++, &yellow, &black, 0);
+    }
+
     // Now list the monsters that we'll be displaying in the order of their proximity to player (listing the focused first if required).
 
     // Initialization.
