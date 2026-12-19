@@ -3544,6 +3544,7 @@ extern "C" {
     void writeSettingsToConfig(void);
     void setWizardModeFromCommandLine(void);
     void setGameModePreference(enum gameMode mode);
+    void resetGameModeToDefault(void);
     
 #if defined __cplusplus
 }

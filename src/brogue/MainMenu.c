@@ -565,7 +565,9 @@ static void titleMenu(void) {
                 overlayDisplayBuffer(&dbuf);
                 if (WIZARD_MODE) {
                     const brogueButton *newGame = &mainButtons[0];
-                    printString("    WIZARD MODE    ", newGame->x, newGame->y - 1, &yellow, &black, NULL);
+                    printString(
+                        "    WIZARD MODE    ", newGame->x, newGame->y - 1, &yellow, &black, NULL
+                    );
                 }
 
                 //Show flyout if selected
@@ -1126,6 +1128,8 @@ void mainBrogueJunction(void) {
         rogue.gameHasEnded = false;
         rogue.playbackFastForward = false;
         rogue.playbackMode = false;
+        // A save or recording can override the mode while it is open.
+        resetGameModeToDefault();
         switch (rogue.nextGame) {
             case NG_NOTHING:
                 // Run the main menu to get a decision out of the player.

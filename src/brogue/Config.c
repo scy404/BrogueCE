@@ -80,7 +80,7 @@ static configParams defaultConfig(void) {
 }
 
 static void getLiveConfig(configParams* config) {
-    config->gameMode = wizardModeFromCommandLine ? preferredGameMode : rogue.mode;
+    config->gameMode = preferredGameMode;
     config->stealthRangeEnabled = rogue.displayStealthRangeMode;
     config->colorEffectsEnabled = rogue.trueColorMode;
     config->playbackDelayPerTurn = rogue.playbackDelayPerTurn;
@@ -90,7 +90,7 @@ static void getLiveConfig(configParams* config) {
 
 static void setLiveConfig(const configParams* config) {
     preferredGameMode = config->gameMode;
-    rogue.mode = wizardModeFromCommandLine ? GAME_MODE_WIZARD : preferredGameMode;
+    resetGameModeToDefault();
     rogue.displayStealthRangeMode = config->stealthRangeEnabled;
     rogue.trueColorMode = config->colorEffectsEnabled;
     rogue.playbackDelayPerTurn = config->playbackDelayPerTurn;
@@ -104,8 +104,13 @@ void setWizardModeFromCommandLine(void) {
 }
 
 void setGameModePreference(enum gameMode mode) {
+    wizardModeFromCommandLine = false;
     preferredGameMode = mode;
-    rogue.mode = mode;
+    resetGameModeToDefault();
+}
+
+void resetGameModeToDefault(void) {
+    rogue.mode = wizardModeFromCommandLine ? GAME_MODE_WIZARD : preferredGameMode;
 }
 
 // ---------------------------------

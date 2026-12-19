@@ -1416,7 +1416,11 @@ void enableEasyMode(void) {
     if (confirm("Succumb to demonic temptation (i.e. enable Easy Mode)?", false)) {
         recordKeystroke(EASY_MODE_KEY, false, true);
         message("An ancient and terrible evil burrows into your willing flesh!", REQUIRE_ACKNOWLEDGMENT);
-        rogue.mode = GAME_MODE_EASY;
+        if (rogue.playbackMode) {
+            rogue.mode = GAME_MODE_EASY;
+        } else {
+            setGameModePreference(GAME_MODE_EASY);
+        }
         setPlayerDisplayChar();
         refreshDungeonCell(player.loc);
         refreshSideBar(-1, -1, false);
